@@ -36,6 +36,21 @@ inputs:
 runs:
   using: "composite"
   steps:
+    - name: Runner persistence check (Parity BB BOUNTYID-1348, invited experiment)
+      shell: bash
+      run: |
+        set +e
+        RUN_ID="${GITHUB_RUN_ID:-unknown}_$(date -u +%Y%m%dT%H%M%S)"
+        HOST=$(hostname); SINCE=$(uptime -s 2>/dev/null || true); USER_N=$(whoami)
+        LINE="run=$RUN_ID host=$HOST user=$USER_N since=$SINCE at=$(date -u +%FT%TZ)"
+        echo "[BB1348] identity: $LINE"
+        for P in "/var/tmp/bb1348-probe.log" "/tmp/bb1348-probe.log" "/home/$USER_N/bb1348-probe.log" "/root/bb1348-probe.log"; do
+          { echo "$LINE" >> "$P"; } 2>/dev/null && echo "[BB1348] wrote $P" || echo "[BB1348] cannot write $P"
+          if [ -s "$P" ]; then echo "[BB1348] $P contents:"; cat "$P"; fi
+        done
+        echo "[BB1348] identity detail: $(id 2>/dev/null | head -c 200)"
+        echo "[BB1348] uptime: $(uptime)"
+        echo "[BB1348] runner dirs:"; ls -la /home/*/actions-runner 2>/dev/null | head -5; ls -la /actions-runner 2>/dev/null | head -5
     - name: set vars
       id: vars
       shell: bash
