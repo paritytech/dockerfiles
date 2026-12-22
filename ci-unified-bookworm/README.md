@@ -19,8 +19,8 @@ directory only holds the Dockerfile; the workflow points the build at it via the
 
 Same contents as `ci-unified`, on a newer base:
 
-* Rust stable 1.93.0
-* Rust nightly 2026-01-27
+* Rust stable 1.95.0
+* Rust nightly 2026-04-21
 * LLVM 15 (unchanged, from `apt.llvm.org/bookworm`)
 * Python 3.11.2 (was 3.9.2)
 * Ruby 3.1 (was 2.7.4)
@@ -50,10 +50,10 @@ Same pattern as `ci-unified`:
 
 For example:
 
-* `paritytech/ci-unified:bookworm-1.93.0`
-* `paritytech/ci-unified:bookworm-1.93.0-v202601271200`
-* `paritytech/ci-unified:bookworm-1.93.0-2026-01-27`
-* `paritytech/ci-unified:bookworm-1.93.0-2026-01-27-v202601271200`
+* `paritytech/ci-unified:bookworm-1.95.0`
+* `paritytech/ci-unified:bookworm-1.95.0-v202604211200`
+* `paritytech/ci-unified:bookworm-1.95.0-2026-04-21`
+* `paritytech/ci-unified:bookworm-1.95.0-2026-04-21-v202604211200`
 
 Available tags: https://hub.docker.com/r/paritytech/ci-unified/tags
 

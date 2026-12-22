@@ -25,8 +25,8 @@ env:
   # The Dockerfile lives in ci-unified-bookworm/, passed to the build action as `containerfile`.
   IMAGE_NAME: "ci-unified"
   CONTAINERFILE: "./ci-unified-bookworm/Dockerfile"
-  RUST_STABLE_VERSION: "1.93.0"
-  RUST_NIGHTLY_VERSION: "2026-01-27"
+  RUST_STABLE_VERSION: "1.95.0"
+  RUST_NIGHTLY_VERSION: "2026-04-21"
   FORKLIFT_VERSION: "0.17.1"
   CODECOV_UPLOADER_VERSION: "v0.7.3"
   CODECOV_CLI_VERSION: "v0.6.0"
