@@ -116,9 +116,9 @@ RUN apt-get install -y --no-install-recommends g++
 RUN rustup target add x86_64-unknown-linux-musl
 
 # generic ci | install common cargo tools
-RUN cargo install cargo-deny --version 0.18.4 --locked
+RUN cargo install cargo-deny --version 0.22.3 --locked
 
-RUN cargo install cargo-web wasm-pack cargo-hack \
+RUN cargo install wasm-pack cargo-hack \
     mdbook mdbook-mermaid mdbook-linkcheck mdbook-admonish mdbook-last-changed
 
 RUN cargo install mdbook-graphviz --locked
@@ -132,16 +132,16 @@ RUN cargo install cargo-spellcheck cargo-nextest --locked
 RUN cargo install wasm-bindgen-cli --version 0.2.88
 
 # generic ci | install taplo
-RUN cargo install taplo-cli --locked --version 0.9.3
+RUN cargo install taplo-cli --locked --version 0.10.0
 
 # generic ci | install zepter
-RUN cargo install zepter --locked --version 1.82.1
+RUN cargo install zepter --locked --version 1.88.2
 
 # generic ci | install wasm-gc. useful for stripping slimming down wasm binaries
 RUN cargo install wasm-gc
 
 # generic ci | install cargo-edit. Manipilation of Cargo.tomls (like bumping versions) in CI
-RUN cargo install cargo-edit --version 0.13.7 --locked
+RUN cargo install cargo-edit --version 0.13.14 --locked
 
 # generic ci | install cargo hfuzz and honggfuzz dependencies
 RUN apt-get -y update && \
@@ -172,11 +172,6 @@ RUN rustup component add rustfmt clippy rust-src \
 RUN	cargo install cargo-dylint --version 4.1.0 --locked
 RUN	cargo install dylint-link --version 4.1.0 --locked
 
-
-# contracts ci
-# Install the latest `cargo-contract`
-RUN	cargo install --git https://github.com/paritytech/cargo-contract \
-    --locked --branch master --force
 
 # contracts ci
 RUN cargo install subkey --locked
@@ -318,10 +313,11 @@ RUN bash download-bin.sh resolc ${RESOLC_VERSION}
 ### codecov
 
 
-# codecov moved its signing key from the "codecovsecurity" keybase account (now 404) to "codecovsecops",
-# see https://docs.codecov.com/docs/codecov-uploader. Same key as before: fingerprint 2703 4E7F DB85 0E0B BC2C 62FF 806B B28A ED77 9869.
-# `curl -f` fails loudly on a 404 instead of piping an error page into gpg; the list-keys call asserts we got the expected key.
-RUN curl -fsSL https://keybase.io/codecovsecops/pgp_keys.asc | gpg --import && \
+# codecov's uploader signing key (fingerprint 2703 4E7F DB85 0E0B BC2C 62FF 806B B28A ED77 9869), served by codecov
+# itself. Not from keybase.io: its certificate (since 2026-12-14) chains to Sectigo Root R46, which bullseye's
+# ca-certificates lack. `curl -f` fails loudly instead of piping an error page into gpg; the list-keys call asserts
+# we got the expected key.
+RUN curl -fsSL https://uploader.codecov.io/verification.gpg | gpg --import && \
     gpg --list-keys 27034E7FDB850E0BBC2C62FF806BB28AED779869
 
 # codecov uploader
@@ -360,9 +356,7 @@ RUN rustup show && \
     #contracts-ci
     yarn --version && \
     echo $( substrate-contracts-node --version | awk 'NF' ) && \
-    estuary --version && \
-    # inc-ci-linux
-    cargo-contract --version
+    estuary --version
 # ink-waterfall-ci
 # substrate-contracts-node-rand-extension --version
 RUN forklift version
