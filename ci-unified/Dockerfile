@@ -191,11 +191,6 @@ RUN	cargo install dylint-link --version 4.1.0 --locked
 
 
 # contracts ci
-# Install the latest `cargo-contract`
-RUN	cargo install --git https://github.com/paritytech/cargo-contract \
-    --locked --branch master --force
-
-# contracts ci
 RUN cargo install subkey --locked
 
 # contracts ci
@@ -368,9 +363,7 @@ RUN rustup show && \
     #contracts-ci
     yarn --version && \
     echo $( substrate-contracts-node --version | awk 'NF' ) && \
-    estuary --version && \
-    # inc-ci-linux
-    cargo-contract --version
+    estuary --version
 # ink-waterfall-ci
 # substrate-contracts-node-rand-extension --version
 RUN forklift version
