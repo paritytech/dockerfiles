@@ -116,7 +116,7 @@ RUN apt-get install -y --no-install-recommends g++
 RUN rustup target add x86_64-unknown-linux-musl
 
 # generic ci | install common cargo tools
-RUN cargo install cargo-deny --version 0.18.4 --locked
+RUN cargo install cargo-deny --version 0.22.3 --locked
 
 RUN cargo install cargo-web wasm-pack cargo-hack \
     mdbook mdbook-mermaid mdbook-linkcheck mdbook-admonish mdbook-last-changed
@@ -132,16 +132,16 @@ RUN cargo install cargo-spellcheck cargo-nextest --locked
 RUN cargo install wasm-bindgen-cli --version 0.2.88
 
 # generic ci | install taplo
-RUN cargo install taplo-cli --locked --version 0.9.3
+RUN cargo install taplo-cli --locked --version 0.10.0
 
 # generic ci | install zepter
-RUN cargo install zepter --locked --version 1.82.1
+RUN cargo install zepter --locked --version 1.88.2
 
 # generic ci | install wasm-gc. useful for stripping slimming down wasm binaries
 RUN cargo install wasm-gc
 
 # generic ci | install cargo-edit. Manipilation of Cargo.tomls (like bumping versions) in CI
-RUN cargo install cargo-edit --version 0.13.7 --locked
+RUN cargo install cargo-edit --version 0.13.14 --locked
 
 # generic ci | install cargo hfuzz and honggfuzz dependencies
 RUN apt-get -y update && \
