@@ -326,10 +326,11 @@ RUN bash download-bin.sh resolc ${RESOLC_VERSION}
 ### codecov
 
 
-# codecov moved its signing key from the "codecovsecurity" keybase account (now 404) to "codecovsecops",
-# see https://docs.codecov.com/docs/codecov-uploader. Same key as before: fingerprint 2703 4E7F DB85 0E0B BC2C 62FF 806B B28A ED77 9869.
-# `curl -f` fails loudly on a 404 instead of piping an error page into gpg; the list-keys call asserts we got the expected key.
-RUN curl -fsSL https://keybase.io/codecovsecops/pgp_keys.asc | gpg --import && \
+# codecov's uploader signing key (fingerprint 2703 4E7F DB85 0E0B BC2C 62FF 806B B28A ED77 9869), served by codecov
+# itself. Not from keybase.io: its certificate (since 2026-12-14) chains to Sectigo Root R46, which bullseye's
+# ca-certificates lack. `curl -f` fails loudly instead of piping an error page into gpg; the list-keys call asserts
+# we got the expected key.
+RUN curl -fsSL https://uploader.codecov.io/verification.gpg | gpg --import && \
     gpg --list-keys 27034E7FDB850E0BBC2C62FF806BB28AED779869
 
 # codecov uploader
